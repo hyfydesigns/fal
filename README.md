@@ -19,18 +19,19 @@ The site is at http://localhost:3000 and the admin is at http://localhost:3000/a
 **1. Railway (database)**
 
 1. Create a project and add PostgreSQL.
-2. Open the Postgres service and copy its public connection string (`DATABASE_PUBLIC_URL`). Add `?sslmode=require` to the end.
+2. Open the Postgres service and turn on a public TCP proxy for port 5432, because Vercel connects from outside Railway. Copy the public connection string (`DATABASE_PUBLIC_URL`) and make sure it ends with `?sslmode=require`.
 3. Turn on backups. Every edit, photo and tour request is in this database.
 
 **2. Vercel (website)**
 
 1. Import the GitHub repository. The default settings are right.
-2. Add these environment variables:
+2. Add these environment variables, for Production only:
    - `DATABASE_URL`: the Railway string from above
    - `SESSION_SECRET`: 32 or more random characters (`.env.example` shows how to make one)
    - `NEXT_PUBLIC_SITE_URL`: the site's address, such as `https://firstadvantagelearning.com`
 3. Deploy. Each build creates or updates the database tables by itself.
-   Preview deployments use the same database unless you give them their own `DATABASE_URL`.
+   Preview deployments have no database, so they show the built-in content and can't take bookings. Give them their own `DATABASE_URL` and `SESSION_SECRET` to change that.
+   `vercel.json` runs the site in San Francisco, close to the database in Railway's US West region.
 
 **3. First admin**
 
